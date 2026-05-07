@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle, AlertCircle } from 'lucide-react';
 
 const GithubIcon = ({ size = 24 }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
@@ -11,10 +11,38 @@ const LinkedinIcon = ({ size = 24 }) => (
 );
 
 const Contact = () => {
+  const [status, setStatus] = useState(null); // 'submitting', 'success', 'error'
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setStatus('submitting');
+
+    const formData = new FormData(e.target);
+
+    try {
+      const response = await fetch('https://formspree.io/f/xzdoglpj', {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      });
+
+      if (response.ok) {
+        setStatus('success');
+        e.target.reset();
+      } else {
+        setStatus('error');
+      }
+    } catch (error) {
+      setStatus('error');
+    }
+  };
+
   const contactInfo = [
     { icon: <Mail size={20} />, label: 'Email', value: 'pritpatel9397@gmail.com', href: 'mailto:pritpatel9397@gmail.com' },
     { icon: <Phone size={20} />, label: 'Phone', value: '+91 6352683499', href: 'tel:+916352683499' },
-    { icon: <MapPin size={20} />, label: 'Location', value: 'Ahmedabad, Gujarat, India', href: '#' },
+    { icon: <MapPin size={20} />, label: 'Location', value: 'Valsad, Gujarat, India', href: '#' },
   ];
 
   const socials = [
@@ -77,20 +105,24 @@ const Contact = () => {
             className="glass p-8 rounded-3xl"
           >
             <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-6">Send a Message</h3>
-            <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-4" onSubmit={handleSubmit}>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 ml-1">Name</label>
-                  <input 
-                    type="text" 
+                  <input
+                    type="text"
+                    name="name"
+                    required
                     placeholder="John Doe"
                     className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border-transparent focus:border-primary focus:ring-0 transition-all outline-none"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1 ml-1">Email</label>
-                  <input 
-                    type="email" 
+                  <input
+                    type="email"
+                    name="email"
+                    required
                     placeholder="john@example.com"
                     className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border-transparent focus:border-primary focus:ring-0 transition-all outline-none"
                   />
@@ -98,26 +130,55 @@ const Contact = () => {
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1 ml-1">Subject</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
+                  name="subject"
+                  required
                   placeholder="Project Inquiry"
                   className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border-transparent focus:border-primary focus:ring-0 transition-all outline-none"
                 />
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1 ml-1">Message</label>
-                <textarea 
-                  rows="4" 
+                <textarea
+                  rows="4"
+                  name="message"
+                  required
                   placeholder="Tell me about your project..."
                   className="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border-transparent focus:border-primary focus:ring-0 transition-all outline-none resize-none"
                 ></textarea>
               </div>
-              <button 
+
+              <button
                 type="submit"
-                className="w-full btn-primary flex items-center justify-center gap-2 mt-2"
+                disabled={status === 'submitting'}
+                className="w-full btn-primary flex items-center justify-center gap-2 mt-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Send Message <Send size={18} />
+                {status === 'submitting' ? 'Sending...' : 'Send Message'}
+                <Send size={18} className={status === 'submitting' ? 'animate-pulse' : ''} />
               </button>
+
+              {status === 'success' && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-green-500/10 border border-green-500/20 text-green-600 dark:text-green-400 rounded-xl flex items-center gap-3 text-sm"
+                >
+                  <CheckCircle size={18} />
+                  Message sent successfully! I'll get back to you soon.
+                </motion.div>
+              )}
+
+              {status === 'error' && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 rounded-xl flex items-center gap-3 text-sm"
+                >
+                  <AlertCircle size={18} />
+                  Oops! Something went wrong. Please try again.
+                </motion.div>
+              )}
             </form>
           </motion.div>
         </div>

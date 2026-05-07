@@ -12,7 +12,7 @@ const projects = [
     description: 'A comprehensive platform to browse through an extensive list of trusted doctors and schedule appointments hassle-free.',
     tech: ['React.js', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB'],
     image: '/doctor.png',
-    live: 'https://mynextappointment.netlify.app/',
+    live: 'https://hospital-appointment-system-seven.vercel.app/',
     github: 'https://github.com/pritpatel72',
   },
   {
@@ -20,7 +20,7 @@ const projects = [
     description: 'Responsive e-commerce UI with product listing and navigation.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     image: '/shopping.png',
-    live: 'https://github.com/pritpatel72',
+    live: 'https://shopwavebyprit.vercel.app/',
     github: 'https://github.com/pritpatel72',
   },
 ];
@@ -47,24 +47,24 @@ const Projects = () => {
               className="group glass rounded-3xl overflow-hidden hover:shadow-2xl transition-all duration-500 flex flex-col h-full"
             >
               <div className="relative overflow-hidden aspect-video">
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
+                <img
+                  src={project.image}
+                  alt={project.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-6">
-                  <a 
-                    href={project.live} 
-                    target="_blank" 
+                  <a
+                    href={project.live}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="p-3 bg-white text-slate-900 rounded-full hover:scale-110 transition-transform"
                     title="Live Demo"
                   >
                     <ExternalLink size={24} />
                   </a>
-                  <a 
-                    href={project.github} 
-                    target="_blank" 
+                  <a
+                    href={project.github}
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="p-3 bg-white text-slate-900 rounded-full hover:scale-110 transition-transform"
                     title="GitHub Repository"
@@ -77,8 +77,8 @@ const Projects = () => {
               <div className="p-8 flex-grow flex flex-col">
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tech.map((t) => (
-                    <span 
-                      key={t} 
+                    <span
+                      key={t}
                       className="px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full"
                     >
                       {t}
@@ -92,14 +92,14 @@ const Projects = () => {
                   {project.description}
                 </p>
                 <div className="flex items-center gap-4 pt-4 border-t border-slate-200 dark:border-slate-800">
-                  <a 
-                    href={project.live} 
+                  <a
+                    href={project.live}
                     className="text-sm font-bold flex items-center gap-1 hover:text-primary transition-colors"
                   >
                     Live Demo <ExternalLink size={14} />
                   </a>
-                  <a 
-                    href={project.github} 
+                  <a
+                    href={project.github}
                     className="text-sm font-bold flex items-center gap-1 hover:text-primary transition-colors"
                   >
                     View Code <GithubIcon size={14} />
